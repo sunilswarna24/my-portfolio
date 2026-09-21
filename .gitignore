@@ -1,0 +1,11 @@
+# Simulink / MATLAB build artifacts
+slprj/
+**/_jitprj/
+**/_sfprj/
+*.slxc
+*.autosave
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp

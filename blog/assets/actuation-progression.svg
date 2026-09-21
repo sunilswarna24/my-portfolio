@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-label="Progression of linear actuation mechanisms">
+  <rect width="960" height="420" fill="#f7f7f5"/>
+  <!-- Card 1: rack and pinion -->
+  <rect x="40" y="60" width="260" height="280" rx="14" fill="#fff" stroke="#b0b0b0"/>
+  <text x="170" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#111">Rack &amp; pinion</text>
+  <circle cx="170" cy="200" r="42" fill="none" stroke="#222" stroke-width="8"/>
+  <circle cx="170" cy="200" r="8" fill="#222"/>
+  <rect x="90" y="250" width="160" height="18" rx="3" fill="#666"/>
+  <g fill="#222">
+    <rect x="100" y="244" width="10" height="8"/><rect x="120" y="244" width="10" height="8"/>
+    <rect x="140" y="244" width="10" height="8"/><rect x="160" y="244" width="10" height="8"/>
+    <rect x="180" y="244" width="10" height="8"/><rect x="200" y="244" width="10" height="8"/>
+    <rect x="220" y="244" width="10" height="8"/>
+  </g>
+  <text x="170" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#666">Coarse · frictional</text>
+
+  <!-- Arrow -->
+  <path d="M315 200 H345" stroke="#111" stroke-width="2"/>
+  <path d="M335 192 L355 200 L335 208" fill="#111"/>
+
+  <!-- Card 2: lead / ball screw -->
+  <rect x="350" y="60" width="260" height="280" rx="14" fill="#fff" stroke="#b0b0b0"/>
+  <text x="480" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#111">Lead / ball screw</text>
+  <rect x="400" y="150" width="160" height="18" rx="9" fill="#888"/>
+  <path d="M410 159 Q430 145 450 159 T490 159 T530 159" fill="none" stroke="#222" stroke-width="3"/>
+  <rect x="455" y="138" width="50" height="42" rx="4" fill="#222"/>
+  <text x="480" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#666">Geometric pitch · preload</text>
+
+  <!-- Arrow -->
+  <path d="M625 200 H655" stroke="#111" stroke-width="2"/>
+  <path d="M645 192 L665 200 L645 208" fill="#111"/>
+
+  <!-- Card 3: direct drive -->
+  <rect x="660" y="60" width="260" height="280" rx="14" fill="#fff" stroke="#b0b0b0"/>
+  <text x="790" y="100" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#111">Direct drive</text>
+  <rect x="700" y="175" width="180" height="14" rx="2" fill="#bbb"/>
+  <rect x="760" y="155" width="70" height="54" rx="6" fill="#1a1a1a"/>
+  <circle cx="730" cy="232" r="5" fill="#444"/><circle cx="755" cy="232" r="5" fill="#444"/>
+  <circle cx="825" cy="232" r="5" fill="#444"/><circle cx="850" cy="232" r="5" fill="#444"/>
+  <text x="790" y="310" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#666">Low contact · settle-limited</text>
+</svg>

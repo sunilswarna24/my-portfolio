@@ -15,6 +15,7 @@
   const placeholder= document.getElementById('photoPlaceholder');
   const reveals    = document.querySelectorAll('.reveal');
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+  const navAllLinks = document.querySelectorAll('.nav-links a');
   const sections   = document.querySelectorAll('section[id], footer[id]');
 
   // ── Photo: hide placeholder when real photo loads ──────────
@@ -52,7 +53,7 @@
     const handleLogoError = () => {
       img.style.display = 'none';
       const fallback = img.nextElementSibling;
-      if (fallback) fallback.style.opacity = '1';
+      if (fallback) fallback.style.opacity = '0.18';
     };
     if (img.complete && img.naturalWidth > 0) {
       handleLogoLoad();
@@ -97,7 +98,7 @@
   // Add incremental transition-delay to sibling .reveal elements
   // so they animate in sequence rather than all at once.
   const sectionContainers = document.querySelectorAll(
-    '.about-grid, .timeline, .projects-grid, .skills-grid, .blog-grid, .contact-inner'
+    '.about-grid, .exp-tabs, .projects-grid, .skills-grid, .blog-grid, .contact-inner'
   );
 
   sectionContainers.forEach((container) => {
@@ -107,9 +108,23 @@
     });
   });
 
-  // Also stagger timeline items
-  document.querySelectorAll('.timeline-item').forEach((item, i) => {
-    item.style.transitionDelay = `${i * 0.12}s`;
+  // ── Experience tab switching ────────────────────────────────
+  const expTabs   = document.querySelectorAll('.exp-tab');
+  const expPanels = document.querySelectorAll('.exp-panel');
+
+  expTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.panel;
+
+      expTabs.forEach((t) => {
+        t.classList.toggle('active', t === tab);
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+
+      expPanels.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === `exp-panel-${target}`);
+      });
+    });
   });
 
   // ── Intersection Observer for .reveal elements ─────────────
@@ -136,7 +151,7 @@
   });
 
   // Close menu when a nav link is clicked
-  navAnchors.forEach((a) => {
+  navAllLinks.forEach((a) => {
     a.addEventListener('click', () => {
       navLinks.classList.remove('open');
       hamburger.classList.remove('open');

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Model-based anti-pinch power window controller — cascaded PI, momentum disturbance observer, friction adaptation. MATLAB/Simulink." />
+  <title>Anti-Pinch Power Window Controller — Siva Sunil Chandra Swarna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="project-page">
+
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">SSC<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects" class="active">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#blog">Blog</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section project-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="project-back reveal">← All projects</a>
+        <div class="section-label reveal">Project 01</div>
+        <h1 class="project-title reveal">
+          Model-Based Anti-Pinch<br /><em>Power Window Controller.</em>
+        </h1>
+        <p class="project-lede reveal">
+          Cascaded PI motion control with a momentum-based disturbance observer that estimates
+          pinch force from motor current and encoder alone. Online friction adaptation keeps
+          the residual clean across seal and voltage variation — validated head-to-head against
+          a fixed-threshold baseline in MATLAB and Simulink.
+        </p>
+        <div class="tag-row reveal">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Simulink</span>
+          <span class="tag">Cascaded PI</span>
+          <span class="tag">Disturbance Observer</span>
+          <span class="tag">Adaptive Control</span>
+          <span class="tag">Anti-Pinch</span>
+          <span class="tag">State Machine</span>
+          <span class="tag">Model-Based Design</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container project-body">
+        <div class="project-metrics reveal">
+          <div class="stat-card">
+            <span class="stat-number">82&nbsp;N</span>
+            <span class="stat-label">Peak pinch force (vs 246 N baseline)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Detection · 0% false trips</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">&lt;81&nbsp;ms</span>
+            <span class="stat-label">Max detection latency</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">±40%</span>
+            <span class="stat-label">Friction sweep · 9–16 V</span>
+          </div>
+        </div>
+
+        <!-- Live anti-pinch scenario demo -->
+        <div class="pw-demo reveal" id="pwDemo">
+          <div class="pw-demo-header">
+            <div>
+              <div class="section-label" style="margin-bottom:0.5rem;">Interactive demo</div>
+              <h2 class="pw-demo-title">Anti-pinch scenario in motion.</h2>
+              <p class="pw-demo-sub">
+                Soft obstruction at mid-stroke — the same case we validated. Watch the residual
+                trip, then the supervisor reverse the glass.
+              </p>
+            </div>
+            <button type="button" class="btn btn-dark pw-demo-replay" id="pwReplay" aria-label="Replay demo">
+              Replay
+            </button>
+          </div>
+
+          <div class="pw-demo-stage">
+            <div class="pw-viz" aria-hidden="true">
+              <svg class="pw-svg" viewBox="0 0 360 420" role="img">
+                <!-- Door frame -->
+                <rect class="pw-door" x="48" y="36" width="264" height="348" rx="10" />
+                <rect class="pw-aperture" x="72" y="58" width="216" height="268" rx="4" />
+                <!-- Outer weather strip / seal at top -->
+                <rect class="pw-seal" x="72" y="58" width="216" height="10" rx="2" />
+                <!-- Glass (open at bottom; rises toward closed) -->
+                <clipPath id="pwGlassClip">
+                  <rect x="76" y="70" width="208" height="252" />
+                </clipPath>
+                <g clip-path="url(#pwGlassClip)">
+                  <rect id="pwGlass" class="pw-glass" x="76" y="310" width="208" height="252" rx="2" />
+                  <line class="pw-glass-line" x1="96" x2="264" y1="380" y2="380" id="pwGlassLine1" />
+                  <line class="pw-glass-line" x1="96" x2="264" y1="450" y2="450" id="pwGlassLine2" />
+                </g>
+                <!-- Door panel below beltline -->
+                <rect class="pw-belt" x="48" y="326" width="264" height="58" rx="0" />
+                <text class="pw-label" x="180" y="360" text-anchor="middle">DOOR PANEL</text>
+                <!-- Obstruction ball -->
+                <g id="pwBall" class="pw-ball" transform="translate(300, 220)">
+                  <circle r="22" />
+                  <circle class="pw-ball-hl" cx="-6" cy="-7" r="6" />
+                </g>
+                <!-- Trip flash marker -->
+                <text id="pwTripFlash" class="pw-trip-flash" x="180" y="200" text-anchor="middle">TRIP</text>
+              </svg>
+              <div class="pw-phase" id="pwPhase">IDLE</div>
+            </div>
+
+            <div class="pw-telemetry" aria-live="polite">
+              <div class="pw-telem-row">
+                <span class="pw-telem-k">State</span>
+                <span class="pw-telem-v" id="tmState">IDLE</span>
+              </div>
+              <div class="pw-telem-row">
+                <span class="pw-telem-k">Glass position <em>x</em></span>
+                <span class="pw-telem-v"><span id="tmX">0.000</span> m</span>
+              </div>
+              <div class="pw-telem-row">
+                <span class="pw-telem-k">Velocity <em>v</em></span>
+                <span class="pw-telem-v"><span id="tmV">0.000</span> m/s</span>
+              </div>
+              <div class="pw-telem-row">
+                <span class="pw-telem-k">Motor current <em>i</em></span>
+                <span class="pw-telem-v"><span id="tmI">0.00</span> A</span>
+              </div>
+              <div class="pw-telem-row">
+                <span class="pw-telem-k">Force estimate <em>F̂<sub>ext</sub></em></span>
+                <span class="pw-telem-v"><span id="tmFhat">0.0</span> N</span>
+              </div>
+              <div class="pw-telem-row">
+                <span class="pw-telem-k">True contact <em>F<sub>c</sub></em></span>
+                <span class="pw-telem-v"><span id="tmFc">0.0</span> N</span>
+              </div>
+              <div class="pw-telem-row pw-telem-row--latch">
+                <span class="pw-telem-k">Trip force (latched)</span>
+                <span class="pw-telem-v"><span id="tmTripF">—</span></span>
+              </div>
+              <div class="pw-telem-row pw-telem-row--latch">
+                <span class="pw-telem-k">Detection latency</span>
+                <span class="pw-telem-v"><span id="tmLat">—</span></span>
+              </div>
+              <div class="pw-telem-row pw-telem-row--latch">
+                <span class="pw-telem-k">Peak <em>F̂<sub>ext</sub></em></span>
+                <span class="pw-telem-v"><span id="tmPeak">0.0</span> N</span>
+              </div>
+              <p class="pw-telem-note">
+                Soft mid-stroke case (k ≈ 6400 N/m). Ball stays in the aperture; glass trips and reverses.
+              </p>
+            </div>
+          </div>
+
+          <div class="pw-chart-wrap">
+            <div class="pw-chart-head">
+              <span class="pw-chart-title">Force estimate vs time</span>
+              <span class="pw-chart-legend">
+                <span class="pw-leg pw-leg--fhat">F̂<sub>ext</sub></span>
+                <span class="pw-leg pw-leg--trip">trip 28 N</span>
+              </span>
+            </div>
+            <canvas id="pwChart" width="900" height="220" aria-label="Force estimate versus time"></canvas>
+          </div>
+        </div>
+
+        <div class="project-placeholder reveal">
+          <h2 class="section-heading" style="margin-bottom: 1rem;">Full write-up coming soon.</h2>
+          <p>
+            Plant model, observer derivation, adaptation logic, campaign results, and Simulink
+            twin-parity details will live here. Overview and headline metrics are above;
+            the deep dive lands next.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <div class="section-label light reveal">Contact</div>
+          <h2 class="section-heading light reveal">
+            Let's work<br /><em>together.</em>
+          </h2>
+          <p class="reveal">
+            Actively seeking full-time and internship opportunities in robotics,
+            autonomous systems, and controls engineering.
+          </p>
+        </div>
+        <div class="contact-details reveal">
+          <a href="mailto:sunilswarna24@gmail.com" class="contact-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            sunilswarna24@gmail.com
+          </a>
+          <a href="tel:+12064406222" class="contact-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (206) 440-6222
+          </a>
+          <span class="contact-link no-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Seattle, WA
+          </span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Siva Sunil Chandra Swarna. Built with intention.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="power-window-demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Linear actuation evolution through a controls lens — from rack-and-pinion and ball screws to wafer stages, and how to close the loop." />
+  <title>Linear Actuation Evolution Through a Controls Lens — Siva Sunil Chandra Swarna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="project-page blog-page">
+
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">SSC<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#blog" class="active">Blog</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section project-hero">
+      <div class="container">
+        <a href="../index.html#blog" class="project-back reveal">← All posts</a>
+        <div class="blog-meta reveal">
+          <span class="blog-date">Sep 2026</span>
+          <span class="blog-cat">Mechatronics</span>
+        </div>
+        <h1 class="project-title reveal">
+          Linear Actuation Evolution<br /><em>Through a Controls Lens.</em>
+        </h1>
+        <p class="project-lede reveal">
+          From rack-and-pinion and ball screws to wafer stages — and why mechanism quality
+          still sets the ceiling for the loop.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container blog-layout">
+
+        <!-- Rack & pinion: text left, image right -->
+        <div class="blog-split reveal">
+          <div class="blog-split-text">
+            <p>
+              I watch a lot of engineering content. Very little of it changes how I think about a control loop.
+              This one did — not as a history lesson, but as a reminder that
+              <strong>actuation progression is really the progression of what a controller is allowed to ignore</strong>.
+            </p>
+            <h2>How linear actuation evolved</h2>
+            <p>
+              Early mechanisms like the <strong>rack and pinion</strong> solved a basic need: turn rotation into straight travel.
+              They are robust and intuitive, which is why they dominated steering for so long. From a controls view, though,
+              they are coarse. Backlash, compliance, and contact geometry show up as deadband and poorly modeled friction —
+              exactly the things a simple loop fights forever.
+            </p>
+            <p>
+              The <strong>lead screw</strong> was the first big conceptual jump. Pitch turns angle into a predictable distance.
+              That is huge for control: once travel per revolution is geometric, not handcrafted, you can plan motion,
+              hold position, and start thinking in terms of resolution instead of “feel.” The cost is sliding friction —
+              heat, wear, lower efficiency, and a plant that changes as it warms up.
+            </p>
+          </div>
+          <figure class="blog-split-media">
+            <img
+              src="../assets/Rack%20and%20Pinion.webp"
+              alt="Precision machined rack and pinion converting rotation to linear travel"
+              loading="lazy"
+            />
+            <figcaption>Rack and pinion — the classic rotary-to-linear map.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Ball screw: image left, text right -->
+        <div class="blog-split blog-split--flip reveal">
+          <div class="blog-split-text">
+            <p>
+              <strong>Recirculating ball screws</strong> attacked that friction by replacing sliding with rolling contact.
+              Efficiency climbs, force capability improves, and high-duty actuation becomes practical. But the loop inherits
+              new realities: less self-locking, more back-drivability, preload vs drag tradeoffs, DN speed limits, and thermal
+              stretch of the screw itself. You gain bandwidth potential; you also gain disturbances that look like model mismatch.
+            </p>
+            <p>
+              Then actuation alone stops being enough. <strong>Linear guides</strong> matter because a force without stiff
+              guidance is just a soft axis. Profile-rail systems turned high-speed positioning into something a controller
+              can trust — less sag, better repeatability, a cleaner plant for cascaded control.
+            </p>
+            <p>
+              When contact and elasticity become the error, the industry moves again: <strong>linear motors</strong> for
+              direct drive, then <strong>piezo stages</strong> nested inside fast magnetic travel. Settling, not just tracking,
+              becomes the exam.
+            </p>
+            <p>
+              The pattern is clean: <strong>each generation removes a source of error that the previous controller had to compensate for</strong>.
+            </p>
+          </div>
+          <figure class="blog-split-media">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/8/81/BallScrews-with-detail-insets.jpg"
+              alt="Recirculating ball screws with close-up insets of the ball nut and return path"
+              loading="lazy"
+            />
+            <figcaption>
+              Recirculating ball screws with ball-nut detail —
+              <a href="https://commons.wikimedia.org/wiki/File:BallScrews-with-detail-insets.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Chip manufacturing / lithography: text left, image right -->
+        <div class="blog-split reveal">
+          <div class="blog-split-text">
+            <h2>Where this shows up in chip manufacturing</h2>
+            <p>
+              Semiconductor lithography is the extreme end of the same story. A wafer stage does not just “move to a position.”
+              It must track and settle under acceleration while an exposure beam prints features at scales where a few nanometers
+              of residual motion are a yield problem — not a cosmetic one.
+            </p>
+            <p>
+              From a controls POV, that means nested motion: long-range, high-acceleration travel on linear motors, then
+              fine stages (often piezo) that finish the last micrometers of alignment and hold. Dual-stage tools compound it —
+              one stage exposes while another measures and aligns — so synchronization, vibration isolation, and disturbance
+              rejection matter as much as raw bandwidth.
+            </p>
+            <p>
+              The enemy is not only tracking error. It is <strong>servo jitter</strong>: the loop never quite finishes correcting,
+              so the stage overshoots and re-corrects in tiny increments. Thermal drift, cable drag, and floor vibration all look
+              like plant uncertainty. That is why precision motion control in fabs is less about a single clever gain set and more
+              about an honest plant model plus architecture that matches the mechanism.
+            </p>
+          </div>
+          <figure class="blog-split-media">
+            <img
+              src="../assets/Laser%20Lithography.png"
+              alt="Wafer stage under a lithography exposure beam in a semiconductor tool"
+              loading="lazy"
+            />
+            <figcaption>Wafer stage under lithography exposure — motion control at chip scale.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Control section: full-width intro + 2×2 points + takeaway -->
+        <div class="blog-prose reveal">
+          <header class="blog-prose-head">
+            <h2>How I think about controlling it</h2>
+            <p>That progression changes how I design a loop — whether the axis is a window regulator or a wafer stage.</p>
+          </header>
+
+          <div class="blog-points">
+            <article class="blog-point">
+              <h3>1. Identify the real plant, not the ideal one</h3>
+              <p>
+                Before gains, ask what the mechanism actually is. Self-locking lead screw? Preloaded ball screw?
+                Direct-drive linear motor with a piezo fine stage? Tip load that changes inertia? If you skip that,
+                you are tuning a fantasy model.
+              </p>
+            </article>
+
+            <article class="blog-point">
+              <h3>2. Match the architecture to the mechanism class</h3>
+              <ul>
+                <li><strong>Coarse / frictional</strong> → cascaded loops, friction-aware feedforward, anti-windup</li>
+                <li><strong>Back-drivable / efficient</strong> → DOB / observers, explicit holding strategy</li>
+                <li><strong>Load-varying</strong> → gain scheduling, authority limits, load-aware control</li>
+                <li><strong>Lithography-class</strong> → nested loops: travel outer, settle inner</li>
+              </ul>
+            </article>
+
+            <article class="blog-point">
+              <h3>3. Treat mechanical trades as control constraints</h3>
+              <p>
+                Preload reduces backlash but adds drag and heat. Higher lead buys speed and loses force.
+                Removing contact buys responsiveness and loses passive holding. Those are not CAD preferences —
+                they are closed-loop constraints.
+              </p>
+            </article>
+
+            <article class="blog-point">
+              <h3>4. Judge success by settling under disturbance</h3>
+              <p>
+                A controller that looks perfect unloaded and collapses under tip load, temperature rise, or guidance
+                compliance is not done. Prove it on hardware: system ID → cascaded control → disturbance rejection →
+                measure what actually holds.
+              </p>
+            </article>
+          </div>
+
+          <footer class="blog-prose-foot">
+            <p>
+              So my takeaway is simple. Linear actuation history is the story of removing error at the source.
+              Controls is what you do with whatever error remains. The best work sits in between — choosing
+              (or designing) a mechanism that makes the plant honest, then closing a loop that stays honest when the load changes.
+            </p>
+            <p class="blog-video-link">
+              <a href="https://www.youtube.com/watch?v=Wnn7AFPuaYo" target="_blank" rel="noopener">
+                Watch: The History of Precision Linear Motion →
+              </a>
+            </p>
+          </footer>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <div class="section-label light reveal">Contact</div>
+          <h2 class="section-heading light reveal">
+            Let's work<br /><em>together.</em>
+          </h2>
+          <p class="reveal">
+            Actively seeking full-time and internship opportunities in robotics,
+            autonomous systems, and controls engineering.
+          </p>
+        </div>
+        <div class="contact-details reveal">
+          <a href="mailto:sunilswarna24@gmail.com" class="contact-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            sunilswarna24@gmail.com
+          </a>
+          <a href="tel:+12064406222" class="contact-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (206) 440-6222
+          </a>
+          <span class="contact-link no-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Seattle, WA
+          </span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Siva Sunil Chandra Swarna. Built with intention.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

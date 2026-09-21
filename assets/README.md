@@ -26,8 +26,8 @@ Save these two files in this folder:
 
 | File | Institution | Where to get it |
 |---|---|---|
-| `uw-logo.png` | University of Washington | [UW Brand Assets](https://www.washington.edu/brand/graphic-elements/primary-mark/) — download the white-on-purple version |
-| `iitbhu-logo.png` | IIT (BHU) Varanasi | [IIT BHU website](https://www.iitbhu.ac.in) → right-click the header logo → Save Image |
+| `uw-logo.png` | University of Washington | Used as a soft watermark on the UW edu card |
+| `iitbhu-logo.png` | IIT (BHU) Varanasi | Used as a soft watermark on the IIT BHU edu card |
 
 **Recommended:** PNG with transparent background, square crop ~200×200px.
 
