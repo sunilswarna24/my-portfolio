@@ -266,7 +266,7 @@ ul { list-style: none; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.35rem;
 }
 
 .nav-links a {
@@ -1934,6 +1934,65 @@ ul { list-style: none; }
 }
 
 /* ══════════════════════════════════════════════════════════
+   ROBOTICS 101
+══════════════════════════════════════════════════════════ */
+.r101-lede {
+  max-width: 40rem;
+  margin: -1rem 0 2.25rem;
+  color: var(--color-muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.r101-list {
+  list-style: none;
+  border-top: 1.5px solid var(--color-border);
+}
+
+.r101-item {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  gap: 1.25rem 1.75rem;
+  align-items: baseline;
+  padding: 1.65rem 0.25rem;
+  border-bottom: 1.5px solid var(--color-border);
+}
+
+.r101-num {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.r101-item h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.r101-item p {
+  max-width: 40rem;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.r101-supports {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  opacity: 0.55;
+}
+
+/* ══════════════════════════════════════════════════════════
    BLOG
 ══════════════════════════════════════════════════════════ */
 .blog-grid {
@@ -2378,6 +2437,15 @@ ul { list-style: none; }
   .skills-grid { grid-template-columns: 1fr; }
 
   .blog-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+
+  .r101-item {
+    grid-template-columns: 3rem 1fr;
+    gap: 0.75rem 1rem;
+    padding: 1.35rem 0;
+  }
+
+  .r101-num,
+  .r101-item h3 { font-size: 1.25rem; }
 
   .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
 

@@ -22,6 +22,7 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#foundations">101</a>
         <a href="#skills">Skills</a>
         <a href="#blog">Blog</a>
         <a href="#contact" class="nav-cta">Contact</a>
@@ -452,6 +453,55 @@
         </div>
 
       </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       ROBOTICS 101
+  ══════════════════════════════════════════════ -->
+  <section class="section section-alt" id="foundations">
+    <div class="container">
+      <div class="section-label reveal">Foundations</div>
+      <h2 class="section-heading reveal">Robotics 101.</h2>
+      <p class="r101-lede reveal">
+        Short notes under the selected work. The same loop — sense, model, control —
+        on plants small enough to read in one sitting. Each note is a place a larger
+        project can point.
+      </p>
+      <ol class="r101-list">
+        <li class="r101-item reveal">
+          <span class="r101-num">01</span>
+          <div>
+            <h3>Sensing</h3>
+            <p>Encoder counts, IMU samples, and a LiDAR scan on one clock. The work is the timestamp, the bias, and the units — then a residual you can trust.</p>
+            <span class="r101-supports">Supports the risk-aware supervisor</span>
+          </div>
+        </li>
+        <li class="r101-item reveal">
+          <span class="r101-num">02</span>
+          <div>
+            <h3>Kinematics</h3>
+            <p>Forward kinematics, the Jacobian, and damped least-squares inverse kinematics. The layer under a safety filter, written out where the quadratic program starts.</p>
+            <span class="r101-supports">Supports the Panda safety filter</span>
+          </div>
+        </li>
+        <li class="r101-item reveal">
+          <span class="r101-num">03</span>
+          <div>
+            <h3>Inverted pendulum</h3>
+            <p>An unstable plant with two controllers on the same model: cascaded PID and LQR. The figure is overshoot, settling, and control effort.</p>
+            <span class="r101-supports">The unstable-plant note</span>
+          </div>
+        </li>
+        <li class="r101-item reveal">
+          <span class="r101-num">04</span>
+          <div>
+            <h3>PID, written carefully</h3>
+            <p>Anti-windup, a cascaded position and velocity loop, derivative filtering, and feedforward. The baseline the other loops are measured against.</p>
+            <span class="r101-supports">Supports the pendulum and the joint bench</span>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
