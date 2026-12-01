@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="I built a one-wheel Cubli sim: NMPC→LQR recovers ~28° tips where saturated LQR falls, and I2/I1 near the silver ratio maximizes the effort-budget tip set." />
+  <title>One-Wheel Cubli — Siva Sunil Chandra Swarna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="project-page">
+
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">SSC<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects" class="active">Projects</a>
+        <a href="../index.html#foundations">101</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#blog">Blog</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section project-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="project-back reveal">← All projects</a>
+        <div class="section-label reveal">Project</div>
+        <h1 class="project-title reveal">One-Wheel Cubli.</h1>
+        <p class="project-lede reveal">
+          I built a single-reaction-wheel 3D balancer sim — two unstable tip axes, one torque.
+          From ~28°, saturated LQR falls; my plan-once NMPC hands off into LQR and catches.
+          I set I₂/I₁ = 6 near (1+√2)² so the effort-budget tip set stays large.
+        </p>
+        <div class="tag-row reveal">
+          <span class="tag">Python</span>
+          <span class="tag">MuJoCo</span>
+          <span class="tag">LQR</span>
+          <span class="tag">NMPC</span>
+          <span class="tag">Underactuated</span>
+          <span class="tag">Controllability</span>
+        </div>
+        <p class="reveal" style="margin-top:1.25rem;">
+          <a class="btn btn-outline" href="https://github.com/sunilswarna24/one-wheel-cubli" target="_blank" rel="noopener">GitHub →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container project-body">
+
+        <div class="project-metrics reveal">
+          <div class="stat-card">
+            <span class="stat-number">~28°</span>
+            <span class="stat-label">Tip where LQR falls, hybrid catches</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">1 wheel</span>
+            <span class="stat-label">Two unstable tip axes</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">I₂/I₁≈6</span>
+            <span class="stat-label">Near silver ratio (1+√2)²</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">≈1 fails</span>
+            <span class="stat-label">CARE fails · LQR recovery dies</span>
+          </div>
+        </div>
+
+        <div class="project-writeup reveal">
+          <div class="project-writeup-block">
+            <h2>Motivation</h2>
+            <p>
+              ETH’s Cubli balances on a corner with reaction wheels. The one-wheel version asks a
+              sharper question: can one actuator hold two tip directions if the inertias are chosen
+              right? I wanted that underactuated story in a package I could demo — recovery GIF,
+              failure when the inertias match, and a clear link to the silver-ratio controllability
+              note — without claiming hardware I don’t have.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Problem</h2>
+            <p>
+              Near upright the plant is two unstable tip channels driven by one torque. If the tip
+              rates match, the channels aren't independently addressable. Large tips also push
+              saturated LQR past what a linear gain can catch before gravity wins.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Challenges</h2>
+            <ol class="project-challenge-list">
+              <li>One torque has to move both tips — timescale separation is a plant choice, not a gain tweak.</li>
+              <li>Equal inertia collapses controllability; LQR design fails when the pair isn't full rank.</li>
+              <li>From a large tip, min-effort open-loop punching overshoots; I needed a catch set then a stabilizer.</li>
+              <li>Keep the package honest: analytical plant, MuJoCo viz, plan-once NMPC — not embedded realtime.</li>
+            </ol>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>How I solved it</h2>
+            <ol class="project-method-steps">
+              <li>
+                <span class="step-num">01</span>
+                <div class="step-body">
+                  <strong>Build the tip–wheel plant.</strong>
+                  Analytical 5-state model with I₂/I₁ = 6, LQR about upright, MuJoCo as a kinematic puppet for GIFs.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div class="step-body">
+                  <strong>Recover the large tip.</strong>
+                  Plan-once NMPC minimizes Σu² with soft catch/peak costs on the nonlinear plant, then hands off to LQR inside a tip catch set.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div class="step-body">
+                  <strong>Show why the inertia split matters.</strong>
+                  Sweep I₂/I₁: silver-ratio volume peaks near 5.83; ratio≈1 loses rank and falls; ratio 6 recovers. Tip-plane map of the effort-budget set X.
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Results</h2>
+            <div class="project-results-table-wrap">
+              <table class="project-results-table">
+                <thead>
+                  <tr>
+                    <th>Case</th>
+                    <th>Outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>~28° tip, saturated LQR</td>
+                    <td>Falls</td>
+                  </tr>
+                  <tr>
+                    <td>~28° tip, NMPC→LQR</td>
+                    <td class="num-win">Catches · upright hold</td>
+                  </tr>
+                  <tr>
+                    <td>I₂/I₁ ≈ 1</td>
+                    <td>CARE fails · recovery falls</td>
+                  </tr>
+                  <tr>
+                    <td>I₂/I₁ = 6</td>
+                    <td class="num-win">Full rank · LQR recovers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Limits: sim numbers only; predict-next-step safety filter (not full HOCBF); no jump-up / yaw–friction / motor thermal.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-results">
+          <figure class="project-result reveal">
+            <img src="assets/one-wheel-cubli/phase2b_recovery.gif" alt="Large tip dwell, NMPC recovery, upright hold" width="960" height="720" loading="lazy" />
+            <figcaption>
+              <strong>Hero.</strong> I hold a large tip, recover with NMPC→LQR, then stay upright.
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/one-wheel-cubli/phase2b_recovery_compare.png" alt="Compare plot: LQR falls vs hybrid recovery" width="1400" height="900" loading="lazy" />
+            <figcaption>
+              <strong>Contrast.</strong> Same ~28° tip — saturated LQR falls; hybrid catches.
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/one-wheel-cubli/phase4_ratio_compare.png" alt="Inertia ratio 1 fails vs ratio 6 recovers" width="1400" height="900" loading="lazy" />
+            <figcaption>
+              <strong>Plant choice.</strong> Ratio ≈1 can’t design LQR; ratio 6 recovers the same tip.
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/one-wheel-cubli/phase4_reachable_tip_map.png" alt="Reachable tip-plane ellipses for different inertia ratios" width="1400" height="900" loading="lazy" />
+            <figcaption>
+              <strong>Effort-budget map.</strong> Zero-rate slice of X — silver / plant ≈6 fattens the recoverable tip set vs a thin needle near ratio 1.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <div class="section-label light reveal">Contact</div>
+          <h2 class="contact-heading reveal">Let's build something<br />that <em>moves.</em></h2>
+        </div>
+        <div class="contact-links reveal">
+          <a href="mailto:sswarna@uw.edu" class="contact-link">Email</a>
+          <a href="https://www.linkedin.com/in/sivasunilswarna/" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/sunilswarna24" class="contact-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <p class="copyright">© <span id="year"></span> Siva Sunil Chandra Swarna</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

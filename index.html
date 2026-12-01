@@ -221,58 +221,58 @@
       <div class="skills-grid">
 
         <div class="skill-group skill-group--robotics reveal">
-          <h4>Controls &amp; Estimation</h4>
+          <h4>Robotics &amp; Controls</h4>
           <div class="tag-row">
-            <span class="tag tag-hero">MATLAB / Simulink</span>
-            <span class="tag tag-hero">Cascaded Control</span>
-            <span class="tag tag-hero">Disturbance Observers</span>
-            <span class="tag tag-hero">System Identification</span>
+            <span class="tag tag-hero">ROS2</span>
+            <span class="tag tag-hero">SLAM (Cartographer)</span>
+            <span class="tag tag-hero">Sensor Fusion — LiDAR · IMU · Encoder</span>
+            <span class="tag tag-hero">Motion Planning</span>
+            <span class="tag">Kalman Filters</span>
+            <span class="tag">Inverse Kinematics</span>
             <span class="tag">PID · MPC</span>
             <span class="tag">Adaptive Control</span>
-            <span class="tag">CLF / CBF · QP Safety Filters</span>
-            <span class="tag">Kalman / EKF · Sensor Fusion</span>
-            <span class="tag">MIL / SIL</span>
-          </div>
-        </div>
-
-        <div class="skill-group skill-group--mechatronics reveal">
-          <h4>Mechatronics &amp; Motion Hardware</h4>
-          <div class="tag-row">
-            <span class="tag tag-hero">Mechanism Design</span>
-            <span class="tag tag-hero">Actuator Selection &amp; Sizing</span>
-            <span class="tag tag-hero">Linear &amp; Rotary Stages</span>
-            <span class="tag tag-hero">SolidWorks · SiemensNX</span>
-            <span class="tag">Electromechanical Integration</span>
-            <span class="tag">Encoder &amp; Sensor Integration</span>
-            <span class="tag">Servo / Motion Tuning</span>
-            <span class="tag">GD&amp;T · DFMA</span>
+            <span class="tag">State Estimation</span>
+            <span class="tag">System Identification</span>
+            <span class="tag">Gazebo</span>
+            <span class="tag">MATLAB · Simulink</span>
           </div>
         </div>
 
         <div class="skill-group skill-group--software reveal">
-          <h4>Robotics Software</h4>
+          <h4>Software &amp; Machine Learning</h4>
           <div class="tag-row">
             <span class="tag tag-hero">Python</span>
             <span class="tag tag-hero">C / C++</span>
-            <span class="tag tag-hero">ROS2</span>
+            <span class="tag tag-hero">MATLAB</span>
             <span class="tag tag-hero">Git</span>
-            <span class="tag">AMR Control</span>
-            <span class="tag">Localization · SLAM</span>
-            <span class="tag">LiDAR · IMU · Encoder Fusion</span>
-            <span class="tag">NumPy · SciPy</span>
+            <span class="tag">RLS · Online Learning</span>
+            <span class="tag">Supervised Learning</span>
+            <span class="tag">NumPy · SciPy · scikit-learn</span>
+          </div>
+        </div>
+
+        <div class="skill-group skill-group--mechatronics reveal">
+          <h4>Mechatronics &amp; Hardware Systems</h4>
+          <div class="tag-row">
+            <span class="tag tag-hero">Electromechanical Integration</span>
+            <span class="tag tag-hero">Mechanism Design</span>
+            <span class="tag tag-hero">Actuator Selection &amp; Sizing</span>
+            <span class="tag tag-hero">SolidWorks · SiemensNX</span>
+            <span class="tag">Motor &amp; Drivetrain Systems</span>
+            <span class="tag">Linear &amp; Rotary Actuators</span>
+            <span class="tag">Sensor &amp; Encoder Integration</span>
+            <span class="tag">GD&amp;T · DFMA</span>
           </div>
         </div>
 
         <div class="skill-group skill-group--embedded reveal">
-          <h4>Embedded &amp; Real-time</h4>
+          <h4>Embedded Systems &amp; Integration</h4>
           <div class="tag-row">
             <span class="tag tag-hero">Embedded C / C++</span>
             <span class="tag tag-hero">Real-time Control Loops</span>
-            <span class="tag tag-hero">Hardware Bring-up</span>
-            <span class="tag">Motor Drivers</span>
+            <span class="tag tag-hero">Motor Driver &amp; BMS Control</span>
+            <span class="tag">ECU / RTOS Development</span>
             <span class="tag">CAN / SPI / I2C</span>
-            <span class="tag">Arduino · Raspberry Pi</span>
-            <span class="tag">Bench Validation</span>
           </div>
         </div>
 
@@ -411,7 +411,7 @@
         <a href="projects/power-window.html" class="project-card project-card--link reveal">
           <div class="project-number">01</div>
           <h3>Model-Based Anti-Pinch Power Window Controller</h3>
-          <p>Cascaded PI with a momentum disturbance observer that estimates pinch force from motor current and encoder alone. Friction adaptation keeps the residual clean across seal and voltage variation. MATLAB/Simulink: 100% detection, 0 false trips, peak force under 82&nbsp;N across ±40% friction and 9–16&nbsp;V.</p>
+          <p>I built a cascaded PI with a momentum disturbance observer that estimates pinch force from motor current and encoder alone. My friction adaptation keeps the residual clean across seal and voltage variation. In MATLAB/Simulink I got 100% detection, 0 false trips, and peak force under 82&nbsp;N across ±40% friction and 9–16&nbsp;V.</p>
           <div class="tag-row">
             <span class="tag">MATLAB</span><span class="tag">Simulink</span>
             <span class="tag">Cascaded PI</span><span class="tag">Disturbance Observer</span>
@@ -420,10 +420,25 @@
           <span class="project-cta">View project →</span>
         </a>
 
-        <div class="project-card reveal">
+        <a href="projects/one-wheel-cubli.html" class="project-card project-card--link reveal">
           <div class="project-number">02</div>
+          <div class="project-tile" aria-hidden="true">
+            <img src="projects/assets/one-wheel-cubli/tile.jpg" alt="" width="960" height="720">
+          </div>
+          <h3>One-Wheel Cubli</h3>
+          <p>I built a single-reaction-wheel 3D balancer sim — two unstable tips, one torque. From ~28°, saturated LQR falls; my NMPC→LQR handoff catches. I set I₂/I₁ = 6 near the silver ratio so the effort-budget tip set stays large; equal inertia loses rank.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">MuJoCo</span>
+            <span class="tag">LQR</span><span class="tag">NMPC</span>
+            <span class="tag">Underactuated</span>
+          </div>
+          <span class="project-cta">View project →</span>
+        </a>
+
+        <div class="project-card reveal">
+          <div class="project-number">03</div>
           <h3>CLF–CBF Manipulator Safety Filter</h3>
-          <p>Torque-level CLF–HOCBF quadratic-program safety filter on a Franka Panda in MuJoCo. Enforces obstacle clearance and joint limits against a computed-torque nominal — 0/40 safety violations vs 40/40 for the unprotected baseline, ~0.74&nbsp;ms mean QP solve at 250&nbsp;Hz.</p>
+          <p>I implemented a torque-level CLF–HOCBF quadratic-program safety filter on a Franka Panda in MuJoCo. It enforces obstacle clearance and joint limits against my computed-torque nominal — 0/40 safety violations vs 40/40 for the unprotected baseline, ~0.74&nbsp;ms mean QP solve at 250&nbsp;Hz.</p>
           <div class="tag-row">
             <span class="tag">Python</span><span class="tag">MuJoCo</span>
             <span class="tag">CLF / CBF</span><span class="tag">QP / OSQP</span>
@@ -432,9 +447,20 @@
         </div>
 
         <div class="project-card reveal">
-          <div class="project-number">03</div>
+          <div class="project-number">04</div>
+          <h3>Safe-Corridor MPC</h3>
+          <p>I built a warehouse AMR loop: Theta* path → convex corridors → supervisory yield/brake → unicycle tracking MPC (OSQP). I fold short-horizon mover prediction into stage constraints; on my A–E ablation with two aisle crossers the gate cuts mover hits 114→0. I also ported the same QP to thin C++/ROS&nbsp;2.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">C++</span><span class="tag">ROS&nbsp;2</span>
+            <span class="tag">MPC / OSQP</span><span class="tag">Unicycle</span>
+            <span class="tag">Warehouse AMR</span>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-number">05</div>
           <h3>Load-Robust Joint Control</h3>
-          <p>1-DOF tip-load bench: system identification → cascaded loops → disturbance observer on a gearmotor–encoder plant (Arduino Mega + Raspberry Pi). Hardware bring-up in progress — built to prove load-aware control when the inertia changes.</p>
+          <p>I’m bringing up a 1-DOF tip-load bench: system identification → cascaded loops → disturbance observer on a gearmotor–encoder plant (Arduino Mega + Raspberry Pi). Hardware bring-up is in progress — I built it to prove load-aware control when the inertia changes.</p>
           <div class="tag-row">
             <span class="tag">System ID</span><span class="tag">Cascaded Control</span>
             <span class="tag">DOB</span><span class="tag">Embedded C++</span>
@@ -443,14 +469,29 @@
         </div>
 
         <div class="project-card reveal">
-          <div class="project-number">04</div>
+          <div class="project-number">06</div>
           <h3>Risk-Aware Control Authority Supervisor</h3>
-          <p>Supervisory framework that adapts control authority for a mobile robot under dynamic loading — real-time slip risk from LiDAR–IMU–encoder fusion. Bridges field robotics (BARC) with adaptive, mode-aware control rather than a fixed gain set.</p>
+          <p>I’m developing a supervisory framework that adapts control authority for a mobile robot under dynamic loading — real-time slip risk from my LiDAR–IMU–encoder fusion. It bridges my field robotics work (BARC) with adaptive, mode-aware control rather than a fixed gain set.</p>
           <div class="tag-row">
             <span class="tag">C++</span><span class="tag">Python</span><span class="tag">ROS2</span>
             <span class="tag">Adaptive Control</span><span class="tag">Sensor Fusion</span>
           </div>
         </div>
+
+        <a href="projects/ekf-cell-soc.html" class="project-card project-card--link reveal">
+          <div class="project-number">07</div>
+          <div class="project-tile" aria-hidden="true">
+            <img src="projects/assets/ekf-cell-soc/tile.jpg" alt="" width="960" height="540">
+          </div>
+          <h3>EKF Cell SoC Estimator</h3>
+          <p>I built a discrete-time EKF for cell SoC vs Coulomb counting, with automotive-like sensors and a bias-augmented state. On NASA B0005, my dynamic 1RC+OCV fit drops voltage-map RMSE 0.11→0.013&nbsp;V so the EKF wins: SoC RMSE 0.025→0.0027 under corrupted current. I also ran fixture and mismatch stress cases. Cell data — not pack BMS.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">C++</span>
+            <span class="tag">EKF</span><span class="tag">Sensor Noise</span>
+            <span class="tag">State Estimation</span>
+          </div>
+          <span class="project-cta">View project →</span>
+        </a>
 
       </div>
     </div>
