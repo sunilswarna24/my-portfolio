@@ -1,5 +1,5 @@
 /* ============================================================
-   Portfolio — Siva Sunil Chandra Swarna
+   Portfolio — Sunil Chandra
    Apple-editorial style: crisp white, pure black, serif display
    ============================================================ */
 
@@ -464,7 +464,6 @@ ul { list-style: none; }
   color: #ffffff;
   margin-bottom: 1.15rem;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
-  white-space: nowrap;
 }
 
 .hero-name em {

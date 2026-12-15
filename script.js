@@ -1,5 +1,5 @@
 /* ============================================================
-   Portfolio Script — Siva Sunil Chandra Swarna
+   Portfolio Script — Sunil Chandra
    Handles: scroll animations, active nav, mobile menu,
             photo fallback, staggered reveal delays
    ============================================================ */
