@@ -1,5 +1,5 @@
 /* ============================================================
-   Portfolio Script — Siva Sunil Chandra Swarna
+   Portfolio Script — Sunil Chandra
    Handles: scroll animations, active nav, mobile menu,
             photo fallback, staggered reveal delays
    ============================================================ */
@@ -98,7 +98,7 @@
   // Add incremental transition-delay to sibling .reveal elements
   // so they animate in sequence rather than all at once.
   const sectionContainers = document.querySelectorAll(
-    '.about-grid, .exp-tabs, .projects-grid, .skills-grid, .r101-list, .blog-grid, .contact-inner'
+    '.about-grid, .exp-tabs, .projects-grid, .skills-grid, .blog-grid, .contact-inner'
   );
 
   sectionContainers.forEach((container) => {
