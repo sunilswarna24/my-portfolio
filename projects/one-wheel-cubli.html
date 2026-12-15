@@ -39,7 +39,7 @@
         <p class="project-lede reveal">
           I built a single-reaction-wheel 3D balancer sim — two unstable tip axes, one torque.
           From ~28°, saturated LQR falls; my plan-once NMPC hands off into LQR and catches.
-          I set I₂/I₁ = 6 near (1+√2)² so the effort-budget tip set stays large.
+          I set I₂/I₁ ≈ 5.83 (silver ratio) so the effort-budget tip set stays large.
         </p>
         <div class="tag-row reveal">
           <span class="tag">Python</span>
@@ -68,8 +68,8 @@
             <span class="stat-label">Two unstable tip axes</span>
           </div>
           <div class="stat-card">
-            <span class="stat-number">I₂/I₁≈6</span>
-            <span class="stat-label">Near silver ratio (1+√2)²</span>
+            <span class="stat-number">I₂/I₁≈5.83</span>
+            <span class="stat-label">Silver-ratio inertia split</span>
           </div>
           <div class="stat-card">
             <span class="stat-number">≈1 fails</span>
@@ -115,7 +115,7 @@
                 <span class="step-num">01</span>
                 <div class="step-body">
                   <strong>Build the tip–wheel plant.</strong>
-                  Analytical 5-state model with I₂/I₁ = 6, LQR about upright, MuJoCo as a kinematic puppet for GIFs.
+                  Analytical 5-state model with I₂/I₁ ≈ 5.83, LQR about upright, MuJoCo as a kinematic puppet for GIFs.
                 </div>
               </li>
               <li>
@@ -129,7 +129,7 @@
                 <span class="step-num">03</span>
                 <div class="step-body">
                   <strong>Show why the inertia split matters.</strong>
-                  Sweep I₂/I₁: silver-ratio volume peaks near 5.83; ratio≈1 loses rank and falls; ratio 6 recovers. Tip-plane map of the effort-budget set X.
+                  Sweep I₂/I₁: volume peaks at the silver ratio ≈5.83; ratio≈1 loses rank and falls; the plant recovers. Tip-plane map of the effort-budget set X.
                 </div>
               </li>
             </ol>
@@ -159,7 +159,7 @@
                     <td>CARE fails · recovery falls</td>
                   </tr>
                   <tr>
-                    <td>I₂/I₁ = 6</td>
+                    <td>I₂/I₁ ≈ 5.83</td>
                     <td class="num-win">Full rank · LQR recovers</td>
                   </tr>
                 </tbody>
@@ -189,14 +189,14 @@
           <figure class="project-result reveal">
             <img src="assets/one-wheel-cubli/phase4_ratio_compare.png" alt="Inertia ratio 1 fails vs ratio 6 recovers" width="1400" height="900" loading="lazy" />
             <figcaption>
-              <strong>Plant choice.</strong> Ratio ≈1 can’t design LQR; ratio 6 recovers the same tip.
+              <strong>Plant choice.</strong> Ratio ≈1 can’t design LQR; silver-ratio plant recovers the same tip.
             </figcaption>
           </figure>
 
           <figure class="project-result reveal">
             <img src="assets/one-wheel-cubli/phase4_reachable_tip_map.png" alt="Reachable tip-plane ellipses for different inertia ratios" width="1400" height="900" loading="lazy" />
             <figcaption>
-              <strong>Effort-budget map.</strong> Zero-rate slice of X — silver / plant ≈6 fattens the recoverable tip set vs a thin needle near ratio 1.
+              <strong>Effort-budget map.</strong> Zero-rate slice of X — silver-ratio plant fattens the recoverable tip set vs a thin needle near ratio 1.
             </figcaption>
           </figure>
         </div>

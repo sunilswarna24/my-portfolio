@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="I built a discrete-time EKF cell SoC observer vs Coulomb counting, with a bias-augmented state and a NASA B0005 campaign in Python and C++." />
+  <title>EKF Cell SoC Estimator — Siva Sunil Chandra Swarna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="project-page">
+
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">SSC<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects" class="active">Projects</a>
+        <a href="../index.html#foundations">101</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#blog">Blog</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section project-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="project-back reveal">← All projects</a>
+        <div class="section-label reveal">Project</div>
+        <h1 class="project-title reveal">EKF Cell SoC Estimator.</h1>
+        <p class="project-lede reveal">
+          I built a discrete-time EKF for cell SoC and beat open-loop Coulomb counting under
+          biased current — on a fixture and on NASA B0005 — after I fitted the voltage map hard
+          enough for the filter to trust it.
+        </p>
+        <div class="tag-row reveal">
+          <span class="tag">Python</span>
+          <span class="tag">C++</span>
+          <span class="tag">EKF</span>
+          <span class="tag">State Estimation</span>
+          <span class="tag">Battery SoC</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container project-body">
+
+        <div class="project-metrics reveal">
+          <div class="stat-card">
+            <span class="stat-number">0.019→0.008</span>
+            <span class="stat-label">Fixture SoC RMSE</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">0.025→0.0027</span>
+            <span class="stat-label">NASA B0005 SoC RMSE</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">0.11→0.013&nbsp;V</span>
+            <span class="stat-label">Voltage-map RMSE after fit</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">−0.28→~0</span>
+            <span class="stat-label">Bad-init terminal bias</span>
+          </div>
+        </div>
+
+        <div class="project-writeup reveal">
+          <div class="project-writeup-block">
+            <h2>Motivation</h2>
+            <p>
+              Controls shows up everywhere once you look. While I was working on my mobile robot, I
+              started wondering how battery state of charge is actually measured — not the UI number,
+              the estimate underneath. That pulled me into state estimation: an observer can fuse
+              noisy current with voltage the same way other filters fuse rates with absolute
+              measurements. I dug into public NASA cell data and set out to see whether an EKF could
+              beat open-loop Coulomb counting when the current sensor is wrong.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Problem</h2>
+            <p>
+              Coulomb counting integrates current like open-loop odometry. When my current sensor
+              carries bias or drift, SoC walks away and never comes back. I needed voltage in the
+              loop — a real observer, not a better integrator.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Challenges</h2>
+            <ol class="project-challenge-list">
+              <li>
+                Voltage only helps if the cell map is good — if RMSE<sub>v</sub> is larger than the
+                bias signature in voltage, the EKF corrects the wrong way.
+              </li>
+              <li>
+                Sensors aren’t white noise: bias, AR(1) drift, quantization, spikes.
+              </li>
+              <li>
+                On NASA, Ah of the recorded current <em>is</em> Coulomb on clean <em>I</em>, so the
+                fair test is corrupted current plus real voltage.
+              </li>
+              <li>
+                I wanted the same math in Python and C++, without overselling cell work as pack BMS.
+              </li>
+            </ol>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>How I solved it</h2>
+            <p>
+              I used a 1RC Thevenin + OCV plant, Coulomb as the baseline, a pulsed fixture for
+              known-truth design, then NASA B0005 for real load/voltage. Python for fit and
+              campaigns; C++ for the discrete filter with fixture parity.
+            </p>
+            <ol class="project-method-steps">
+              <li>
+                <span class="step-num">01</span>
+                <div class="step-body">
+                  <strong>Stop trusting raw current.</strong>
+                  Discrete EKF on SoC and polarization voltage — predict with current, correct with
+                  terminal voltage. Q/R tuned; large innovations gated.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div class="step-body">
+                  <strong>Estimate the bias, don’t integrate it.</strong>
+                  I augment the state with <em>i</em><sub>bias</sub> and predict using
+                  <em>i</em><sub>meas</sub> − <em>i</em><sub>bias</sub>, so a constant offset is
+                  learned instead of accumulated.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div class="step-body">
+                  <strong>Fit the map until voltage is informative.</strong>
+                  On B0005 my default OCV/R<sub>0</sub> map was ~0.11&nbsp;V off — bigger than the
+                  bias signature. I fit OCV + R<sub>0</sub>, R<sub>1</sub>, C<sub>1</sub> until
+                  RMSE<sub>v</sub> ≈ 0.013&nbsp;V. Only then does the EKF beat Coulomb.
+                </div>
+              </li>
+            </ol>
+            <p class="project-insight">
+              Rule I learned the hard way:
+              <em>RMSE<sub>v</sub> ≪ R<sub>0</sub>|i<sub>bias</sub>|</em>
+              or the filter “corrects” SoC the wrong way.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Results</h2>
+            <div class="project-results-table-wrap">
+              <table class="project-results-table">
+                <thead>
+                  <tr>
+                    <th>Case</th>
+                    <th>Coulomb</th>
+                    <th>My bias-aug EKF</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Fixture + sensor bias/noise</td>
+                    <td>RMSE 0.019</td>
+                    <td class="num-win">0.008</td>
+                  </tr>
+                  <tr>
+                    <td>Fixture, wrong z<sub>0</sub>=0.75</td>
+                    <td>terminal ~−0.28</td>
+                    <td class="num-win">~0</td>
+                  </tr>
+                  <tr>
+                    <td>NASA B0005, unfitted map</td>
+                    <td>0.025</td>
+                    <td>0.035 (loses)</td>
+                  </tr>
+                  <tr>
+                    <td>NASA B0005, fitted map</td>
+                    <td>0.025</td>
+                    <td class="num-win">0.0027 (wins)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-results">
+          <figure class="project-result reveal">
+            <img src="assets/ekf-cell-soc/02_soc_realistic_noise.png" alt="Fixture: Coulomb drifts under current bias, my EKF tracks truth" width="1400" height="900" loading="lazy" />
+            <figcaption>
+              <strong>Fixture.</strong> Current offset makes Coulomb walk. My bias-augmented EKF
+              holds SoC — RMSE 0.019→0.008.
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/ekf-cell-soc/10_nasa_fit_ablation.png" alt="NASA ablation: unfitted EKF loses, fitted EKF beats Coulomb" width="1400" height="820" loading="lazy" />
+            <figcaption>
+              <strong>The hinge.</strong> Same NASA sensors. Unfitted map → EKF loses. After my
+              dynamic fit → EKF wins. Voltage was useless until the model was good enough.
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/ekf-cell-soc/08_nasa_b0005_soc.png" alt="NASA B0005: my fitted EKF tracks truth under corrupted current" width="1400" height="900" loading="lazy" />
+            <figcaption>
+              <strong>NASA B0005.</strong> Fitted 1RC+OCV, corrupted <em>I</em>, measured <em>V</em>.
+              Coulomb RMSE 0.025 → my filter <strong>0.0027</strong>.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <div class="section-label light reveal">Contact</div>
+          <h2 class="contact-heading reveal">Let's build something<br />that <em>moves.</em></h2>
+        </div>
+        <div class="contact-links reveal">
+          <a href="mailto:sswarna@uw.edu" class="contact-link">Email</a>
+          <a href="https://www.linkedin.com/in/sivasunilswarna/" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/SivaSunilSwarna" class="contact-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <p class="copyright">© <span id="year"></span> Siva Sunil Chandra Swarna</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

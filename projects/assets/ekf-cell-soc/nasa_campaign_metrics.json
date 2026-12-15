@@ -1,0 +1,82 @@
+{
+  "cell": "B0005",
+  "cycle": 0,
+  "q_ah_used": 1.8565,
+  "n": 197,
+  "blocker_diagnosis": {
+    "voltage_rmse_default_map": 0.11322609794810444,
+    "voltage_rmse_dynamic_fit": 0.012580309234853601,
+    "fitted_R0": 0.1404557740843053,
+    "fitted_R1": 0.15070823942733752,
+    "fitted_C1": 603.7896691639702,
+    "bias_voltage_signature_R0_x_bias": 0.014045577408430529,
+    "fit_method": "dynamic_1rc_ocv",
+    "rule": "Need RMSE_v << R0*|i_bias| or EKF voltage updates hurt SoC.",
+    "ekf_wins": true
+  },
+  "clean_I_coulomb_vs_truth": {
+    "rmse": 3.673180679946665e-06,
+    "max_abs": 6.757576747069404e-06,
+    "terminal_bias": 0.0
+  },
+  "sensors": {
+    "current": {
+      "bias_a": 0.1,
+      "scale": 1.0,
+      "sigma_white": 0.01,
+      "ar1_std": 0.0008,
+      "ar1_rho": 0.995,
+      "quant_lsb": 0.005
+    },
+    "voltage": {
+      "bias_v": 0.001,
+      "sigma_white": 0.003,
+      "ar1_std": 0.0003,
+      "ar1_rho": 0.99,
+      "quant_lsb": 0.001,
+      "outlier_prob": 0.0,
+      "outlier_sigma": 0.0
+    }
+  },
+  "realistic_on_nasa_FITTED": {
+    "coulomb": {
+      "rmse": 0.025486447547008177,
+      "max_abs": 0.0467399873147498,
+      "terminal_bias": 0.0
+    },
+    "ekf_1rc": {
+      "rmse": 0.02927170151820297,
+      "max_abs": 0.04636288303386568,
+      "terminal_bias": 0.003670987003734534
+    },
+    "ekf_bias_aug": {
+      "rmse": 0.0027339595634590314,
+      "max_abs": 0.007305784840883844,
+      "terminal_bias": 0.0007287246419831033
+    }
+  },
+  "realistic_on_nasa_UNFITTED_ablation": {
+    "ekf_bias_aug": {
+      "rmse": 0.035248142624084634,
+      "max_abs": 0.06912496885050423,
+      "terminal_bias": 0.0005908105128841104
+    }
+  },
+  "bad_init_0.75_FITTED": {
+    "coulomb": {
+      "rmse": 0.23323636849766827,
+      "max_abs": 0.28472052905766526,
+      "terminal_bias": 0.0
+    },
+    "ekf_1rc": {
+      "rmse": 0.27679948300352974,
+      "max_abs": 0.34626317045026855,
+      "terminal_bias": 0.003033150391579649
+    },
+    "ekf_bias_aug": {
+      "rmse": 0.2417825278678855,
+      "max_abs": 0.3274715873592232,
+      "terminal_bias": 0.025937318713566873
+    }
+  }
+}

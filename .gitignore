@@ -9,3 +9,10 @@ slprj/
 .DS_Store
 Thumbs.db
 *.tmp
+
+# Local tooling — never commit
+.cursor/
+AGENTS.md
+.cursorrules
+**/ARCHITECTURE_COMPLETE.md
+**/*agent*transcript*
