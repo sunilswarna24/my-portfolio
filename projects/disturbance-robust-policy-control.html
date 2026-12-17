@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="I built a 500 Hz operational-space torque controller and Generalized Momentum DOB underneath a frozen 20 Hz BC-RNN policy on Franka Panda Lift, raising stress success from 40% to 100% with zero retraining." />
+  <title>Disturbance-Robust Policy Control — Sunil Chandra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="project-page">
+
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">SC<span>.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#projects" class="active">Projects</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#blog">Blog</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section project-hero">
+      <div class="container">
+        <a href="../index.html#projects" class="project-back reveal">← All projects</a>
+        <div class="section-label reveal">Project</div>
+        <h1 class="project-title reveal">Disturbance-Robust Policy Control.</h1>
+        <p class="project-lede reveal">
+          I closed a 500&nbsp;Hz operational-space torque controller and Generalized Momentum
+          Disturbance Observer (DOB) underneath a frozen 20&nbsp;Hz BC-RNN manipulation policy
+          on Franka Panda Lift — zero retraining, zero domain randomization. It matched stock
+          robosuite <code>OSC_POSE</code> on clean Lift (5/5 vs 5/5) and raised success under
+          unmodeled loads, external wrenches, and joint friction from 40% (8/20) to 100% (20/20).
+        </p>
+        <div class="tag-row reveal">
+          <span class="tag">Python</span>
+          <span class="tag">MuJoCo</span>
+          <span class="tag">Operational-Space Control</span>
+          <span class="tag">Momentum DOB</span>
+          <span class="tag">BC-RNN</span>
+          <span class="tag">Franka Panda</span>
+        </div>
+        <p class="reveal" style="margin-top:1.25rem;">
+          <a class="btn btn-outline" href="https://github.com/sunilswarna24/disturbance-robust-policy-control" target="_blank" rel="noopener">GitHub →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container project-body">
+
+        <div class="project-metrics reveal">
+          <div class="stat-card">
+            <span class="stat-number">40%→100%</span>
+            <span class="stat-label">Stress success (20 eps, zero retraining)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">5/5 vs 5/5</span>
+            <span class="stat-label">Clean Lift parity vs stock OSC</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">500&nbsp;Hz</span>
+            <span class="stat-label">Opspace torque + DOB inner loop</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">≤&nbsp;3.3%</span>
+            <span class="stat-label">Torque saturation across stress cases</span>
+          </div>
+        </div>
+
+        <div class="project-writeup reveal">
+          <div class="project-writeup-block">
+            <h2>Motivation</h2>
+            <p>
+              Imitation policies look sharp in clean benchmarks, then fold the moment a real plant
+              carries an unmodeled tool, drags a cable, or picks up joint stiction. The standard
+              ML reflex is to collect more data or widen domain randomization — treating a physics
+              mismatch as a training problem. I wanted to test the controls-first answer instead:
+              leave the 20&nbsp;Hz learned policy completely frozen, and let a fast 500&nbsp;Hz
+              torque and disturbance-observer loop absorb the dynamics error underneath it.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Problem</h2>
+            <p>
+              A pretrained 20&nbsp;Hz robomimic BC-RNN policy outputs end-effector pose deltas and
+              gripper commands on a 7-DoF Franka Panda cube-lifting task (<code>Lift</code> in
+              MuJoCo / robosuite). When an unmodeled 3.5&nbsp;kg wrist payload, a sustained
+              45&nbsp;N lateral wrench, or +10&nbsp;N·m of joint stiction enters the plant, stock
+              operational-space impedance develops steady-state pose sag — the gripper misses the
+              cube or stalls until timeout.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Challenges</h2>
+            <ol class="project-challenge-list">
+              <li>
+                Matching stock <code>OSC_POSE</code> cleanly at 500&nbsp;Hz on
+                <code>JOINT_TORQUE</code>: my first wiring failed 0/5 due to target windup,
+                robosuite 1.4.1 adding <code>qfrc_bias</code> internally (double gravity bias),
+                and 25× gripper speed drift when stepping the env at 500&nbsp;Hz.
+              </li>
+              <li>
+                Estimating external wrenches, payload gravity error, and nonlinear joint stiction
+                without differentiating noisy joint velocities <em>q̇</em>.
+              </li>
+              <li>
+                Preventing observer windup and wrist instability when large external loads push
+                Franka’s 12&nbsp;N·m distal joints toward saturation.
+              </li>
+              <li>
+                Proving the DOB actually earned the win — isolating it against both stock
+                <code>OSC_POSE</code> and my own 500&nbsp;Hz impedance baseline on identical cube
+                seeds without touching policy weights.
+              </li>
+            </ol>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>How I solved it</h2>
+            <p>
+              I kept the robosuite Lift environment at 20&nbsp;Hz policy cadence while running my
+              torque controller across all 25 MuJoCo substeps (<em>dt</em> = 0.002&nbsp;s) on the
+              pinned robomimic zoo stack (<code>mujoco 2.3.7</code>, <code>robosuite 1.4.1</code>),
+              and verified the observer separately in local MuJoCo tracking runs.
+            </p>
+            <ol class="project-method-steps">
+              <li>
+                <span class="step-num">01</span>
+                <div class="step-body">
+                  <strong>Rebuild clean 500&nbsp;Hz parity first.</strong>
+                  I implemented achieved-delta pose targets (no integrator windup), decoupled
+                  operational-space inertia (Λ<sub>p</sub>, Λ<sub>r</sub>), dynamically consistent
+                  nullspace posture control, SO(3) log-map orientation error, and automatic
+                  cancellation of robosuite’s built-in gravity bias — hitting 5/5 vs 5/5 clean Lift
+                  parity (41.4 vs 43.6 steps) before enabling any disturbance tests.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">02</span>
+                <div class="step-body">
+                  <strong>Close a 500&nbsp;Hz Generalized Momentum DOB.</strong>
+                  I integrated the generalized momentum residual (<em>K<sub>O</sub></em> = 40&nbsp;rad/s,
+                  <em>β</em> = 0.90, including the <em>Ṁq̇</em> term) with actuator-clipped torque
+                  feedback for anti-windup and per-joint 65% wrist-safe caps, injecting bounded
+                  feedforward cancellation into the 500&nbsp;Hz torque command.
+                </div>
+              </li>
+              <li>
+                <span class="step-num">03</span>
+                <div class="step-body">
+                  <strong>Benchmark three controllers on identical seeds.</strong>
+                  I evaluated the exact same frozen BC-RNN checkpoint across four unmodeled stress
+                  modes (5 identical cube seeds each, horizon 400): Stock OSC, my 500&nbsp;Hz
+                  Impedance (no DOB), and my 500&nbsp;Hz Impedance + DOB.
+                </div>
+              </li>
+            </ol>
+            <p class="project-insight">
+              Transient knocks (50&nbsp;N) recover under impedance alone, though my DOB cuts torque
+              saturation from 11.7% to 1.96%. Persistent loads (drag, payload, stiction) break
+              grasps under pure impedance — cancelling them inside ~25&nbsp;ms at 500&nbsp;Hz is
+              what takes stress success from 40% to 100% with zero policy retraining.
+            </p>
+          </div>
+
+          <div class="project-writeup-block">
+            <h2>Results</h2>
+            <div class="project-results-table-wrap">
+              <table class="project-results-table">
+                <thead>
+                  <tr>
+                    <th>Stress case (N=5 identical seeds)</th>
+                    <th>Stock OSC</th>
+                    <th>My Impedance (no DOB)</th>
+                    <th>My Impedance + 500&nbsp;Hz DOB</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Clean Lift</td>
+                    <td>100% (5/5 · 43.2 st)</td>
+                    <td>100% (5/5 · 43.0 st)</td>
+                    <td class="num-win">100% (5/5 · 44.4 st)</td>
+                  </tr>
+                  <tr>
+                    <td>45&nbsp;N sustained lateral drag</td>
+                    <td>20% (1/5 · 350 st)</td>
+                    <td>40% (2/5 · 332 st)</td>
+                    <td class="num-win">100% (5/5 · 63.2 st)</td>
+                  </tr>
+                  <tr>
+                    <td>50&nbsp;N approach knock</td>
+                    <td>100% (5/5 · 59.4 st)</td>
+                    <td>100% (5/5 · 51.2 st)</td>
+                    <td class="num-win">100% (5/5 · 52.4 st · 1.96% sat)</td>
+                  </tr>
+                  <tr>
+                    <td>Unmodeled 3.5&nbsp;kg wrist payload</td>
+                    <td>0% (0/5 · 400 st)</td>
+                    <td>0% (0/5 · 400 st)</td>
+                    <td class="num-win">100% (5/5 · 43.2 st)</td>
+                  </tr>
+                  <tr>
+                    <td>+10 / +3&nbsp;N·m joint stiction</td>
+                    <td>40% (2/5 · 282 st)</td>
+                    <td>40% (2/5 · 315 st)</td>
+                    <td class="num-win">100% (5/5 · 47.0 st)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>All 4 stress cases (20 eps)</strong></td>
+                    <td><strong>40% (8/20)</strong></td>
+                    <td><strong>45% (9/20)</strong></td>
+                    <td class="num-win">100% (20/20 · ≤ 3.3% sat)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-results">
+          <figure class="project-result reveal">
+            <img src="assets/disturbance-robust-policy-control/payload_3p5kg_osc_vs_dob.gif" alt="Side-by-side rollout under unmodeled 3.5 kg wrist payload: Stock OSC stalls at 400 steps while my Impedance + DOB lifts in 45 steps" width="640" height="240" loading="lazy" />
+            <figcaption>
+              <strong>Hero — unmodeled 3.5&nbsp;kg wrist payload.</strong> Same frozen 20&nbsp;Hz
+              BC-RNN and identical seed. Stock OSC (left) sags and times out at 400 steps (0/5);
+              my 500&nbsp;Hz Impedance + DOB (right) lifts cleanly in 45 steps (5/5).
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/disturbance-robust-policy-control/phase_b_summary.png" alt="Success rate and episode length across Clean, 45 N Drag, 50 N Bump, 3.5 kg Payload, and 10 N·m Friction" width="1830" height="735" loading="lazy" />
+            <figcaption>
+              <strong>All five cases.</strong> Across 20 stress episodes on identical seeds, my
+              500&nbsp;Hz DOB raises success from 40% (Stock OSC) and 45% (my no-DOB baseline) to
+              100% while keeping lift times at 43–63 steps.
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/disturbance-robust-policy-control/sustained_drag_45N_osc_vs_dob.gif" alt="Side-by-side rollout under 45 N sustained lateral drag: Stock OSC takes 152 steps vs 43 steps with my Impedance + DOB" width="640" height="240" loading="lazy" />
+            <figcaption>
+              <strong>45&nbsp;N sustained lateral drag.</strong> Stock OSC drops to 20% (1/5);
+              my 500&nbsp;Hz DOB holds 100% (5/5) and finishes 3.5× faster on the shared seed.
+            </figcaption>
+          </figure>
+
+          <figure class="project-result reveal">
+            <img src="assets/disturbance-robust-policy-control/local_dob_benchmark.png" alt="Local MuJoCo tracking error across stress cases and DOB residual norm tracking true external joint torque norm" width="1890" height="750" loading="lazy" />
+            <figcaption>
+              <strong>Observer verification.</strong> In local MuJoCo physics tests, my DOB
+              residual norm tracks the true external joint torque across the 45&nbsp;N drag window
+              and pulls end-effector error back toward clean baseline.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-text">
+          <div class="section-label light reveal">Contact</div>
+          <h2 class="contact-heading reveal">Let's build something<br />that <em>moves.</em></h2>
+        </div>
+        <div class="contact-links reveal">
+          <a href="mailto:sswarna@uw.edu" class="contact-link">Email</a>
+          <a href="https://www.linkedin.com/in/sivasunilswarna/" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/sunilswarna24" class="contact-link" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <p class="copyright">© <span id="year"></span> Sunil Chandra</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
