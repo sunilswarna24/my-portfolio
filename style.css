@@ -1445,6 +1445,7 @@ ul { list-style: none; }
 }
 
 .project-card {
+  position: relative;
   padding: 2.5rem;
   background: var(--color-bg);
   border-right: 1.5px solid var(--color-border);
@@ -1473,8 +1474,17 @@ ul { list-style: none; }
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--color-text);
+  text-decoration: none;
   opacity: 0.55;
   transition: opacity var(--transition), transform var(--transition);
+  align-self: flex-start;
+}
+
+.project-card-cover-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .project-card--link:hover .project-cta {
@@ -1489,15 +1499,42 @@ ul { list-style: none; }
   background: var(--color-bg-alt);
   transform: translateY(-3px);
   box-shadow: 0 16px 48px rgba(0,0,0,0.07);
-  z-index: 1;
-  position: relative;
+  z-index: 2;
 }
 
 .project-card-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0.85rem;
   margin-bottom: 0.85rem;
+}
+
+.project-card-head h3 {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-gh-link {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+  background: var(--color-bg);
+  transition: color var(--transition), border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.project-gh-link:hover {
+  color: var(--color-text);
+  border-color: var(--color-text);
+  background: var(--color-bg-alt);
+  transform: translateY(-1px);
 }
 
 .project-number {
