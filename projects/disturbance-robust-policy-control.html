@@ -36,11 +36,12 @@
         <div class="section-label reveal">Project</div>
         <h1 class="project-title reveal">Disturbance-Robust Policy Control.</h1>
         <p class="project-lede reveal">
-          I closed a 500&nbsp;Hz operational-space torque controller and Generalized Momentum
-          Disturbance Observer (DOB) underneath a frozen 20&nbsp;Hz BC-RNN manipulation policy
-          on Franka Panda Lift — zero retraining, zero domain randomization. It matched stock
-          robosuite <code>OSC_POSE</code> on clean Lift (5/5 vs 5/5) and raised success under
-          unmodeled loads, external wrenches, and joint friction from 40% (8/20) to 100% (20/20).
+          I built a disturbance-observer torque control layer underneath a frozen 20&nbsp;Hz BC-RNN
+          manipulation policy so a Franka Panda arm survives unmodeled payloads, external wrenches,
+          and joint friction — with zero retraining and zero domain randomization. Running
+          operational-space torque control and a Generalized Momentum DOB at 500&nbsp;Hz matches
+          stock robosuite <code>OSC_POSE</code> on clean Lift (5/5 vs 5/5) and raises success under
+          physical disturbances from 40% (8/20) to 100% (20/20).
         </p>
         <div class="tag-row reveal">
           <span class="tag">Python</span>
