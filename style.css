@@ -1531,6 +1531,14 @@ ul { list-style: none; }
   object-position: center;
 }
 
+.project-tile--contain {
+  background: #121216;
+}
+
+.project-tile--contain img {
+  object-fit: contain;
+}
+
 .project-card h3 {
   font-family: var(--font-display);
   font-size: 1.2rem;
